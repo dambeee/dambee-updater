@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1120">
+<title>Расписание · 9Ж</title>
+<style>
+:root{
+ --bg:rgba(3,10,23,.97);--surface:rgba(255,255,255,.035);--line:rgba(103,143,190,.25);
+ --accent:#55bff0;--accent-bg:rgba(39,155,220,.16);--green:#69d6b1;--green-bg:rgba(42,180,139,.16);
+ --text:#edf5ff;--muted:#8196b2;--soft:#b8c9dc;--violet:#9fcff1;--radius:30px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:transparent;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{padding:0;overflow:hidden}
+.card{width:100%;height:100%;min-height:0;display:grid;grid-template-columns:45% 55%;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);box-shadow:0 12px 36px rgba(0,0,0,.22)}
+.summary{min-width:0;padding:clamp(12px,3.2%,22px);display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid rgba(103,143,190,.13);background:linear-gradient(145deg,rgba(42,113,177,.10),transparent 65%)}
+.eyebrow{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:clamp(8px,1.5vw,11px);font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.dot{width:6px;height:6px;flex:none;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.hero{padding:clamp(5px,2vh,17px) 0;min-width:0}
+.status{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:clamp(9px,1.7vw,12px);font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.status.live{color:var(--green)}
+.status.live:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+h1{font-size:clamp(16px,3.3vw,24px);line-height:1.08;letter-spacing:-.45px;margin:5px 0 0;font-weight:800;overflow-wrap:anywhere}
+.subline{margin-top:5px;color:var(--soft);font-size:clamp(9px,1.6vw,12px);line-height:1.3}
+.time-pill{display:inline-flex;align-items:center;margin-top:8px;padding:4px 9px;border:1px solid rgba(85,191,240,.25);border-radius:999px;background:var(--accent-bg);color:var(--accent);font-size:clamp(9px,1.6vw,11px);font-weight:800;font-variant-numeric:tabular-nums}
+.time-pill.live{border-color:rgba(105,214,177,.28);background:var(--green-bg);color:var(--green)}
+.bottom{display:flex;align-items:center;gap:9px;min-width:0}
+.ring{position:relative;width:clamp(34px,7vw,52px);height:clamp(34px,7vw,52px);flex:none}
+.ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.ring-track,.ring-value{fill:none;stroke-width:3.2}
+.ring-track{stroke:rgba(255,255,255,.10)}
+.ring-value{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:119.38;stroke-dashoffset:119.38;transition:stroke-dashoffset .4s ease,stroke .3s ease}
+.ring-value.live{stroke:var(--green)}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-number{font-size:clamp(11px,2vw,15px);font-weight:850;font-variant-numeric:tabular-nums;line-height:1}
+.ring-unit{margin-top:2px;color:var(--muted);font-size:7px}
+.bottom-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+.bottom-copy span{font-size:clamp(8px,1.3vw,10px);color:var(--muted)}
+.bottom-copy strong{font-size:clamp(9px,1.6vw,12px);line-height:1.2;overflow-wrap:anywhere}
+.schedule{min-width:0;min-height:0;padding:clamp(10px,2.8%,20px);display:flex;flex-direction:column;justify-content:center}
+.schedule-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:clamp(5px,1.3vh,10px)}
+.schedule-title{font-size:clamp(8px,1.4vw,10px);font-weight:850;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.count{flex:none;padding:3px 7px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:8px;color:var(--muted);font-weight:750}
+.lesson-list{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(139,155,179,.28) transparent;padding-right:2px}
+.lesson{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:7px;padding:clamp(3px,.8vh,6px) 2px;margin:0;border:0;border-radius:0}
+.lesson.current{background:rgba(42,180,139,.08);border-radius:8px}
+.lesson.next{background:rgba(39,155,220,.08);border-radius:8px}
+.lesson.past{opacity:.42}
+.lesson-time{color:#8bb5df;font-size:clamp(9px,1.5vw,11px);font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+.lesson.current .lesson-time,.lesson.current .lesson-name{color:var(--green)}
+.lesson.next .lesson-time{color:var(--accent)}
+.lesson-info{min-width:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.lesson-name{font-size:clamp(10px,1.7vw,13px);font-weight:720;line-height:1.2;overflow-wrap:anywhere}
+.lesson-room{display:inline-flex;align-items:center;margin:0;padding:3px 8px;border:1px solid rgba(55,164,224,.28);border-radius:999px;background:rgba(30,133,194,.17);color:#65bfe9;font-size:clamp(8px,1.35vw,10px);font-weight:850;line-height:1.1;white-space:nowrap}
+.lesson-extra{color:var(--violet)}
+.empty{padding:12px 9px;color:var(--muted);font-size:11px;line-height:1.45}
+.foot{margin-top:5px;padding-top:5px;border-top:1px solid rgba(103,143,190,.13);color:var(--muted);font-size:8px;line-height:1.2}
+@media(max-width:420px){.card{grid-template-columns:44% 56%;border-radius:22px}.summary{padding:10px}.schedule{padding:9px}.lesson{grid-template-columns:36px minmax(0,1fr);gap:5px}.lesson-info{gap:4px}.lesson-room{padding:2px 6px}}
+@media(max-height:230px){.summary{padding:8px 12px}.hero{padding:3px 0}.schedule{padding:7px 12px}.lesson{padding-top:2px;padding-bottom:2px}.schedule-head{margin-bottom:3px}.bottom-copy span{display:none}}
+@media(max-width:260px){.card{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.summary{border-right:0;border-bottom:1px solid var(--line);padding:7px 10px;display:grid;grid-template-columns:1fr auto;gap:3px 8px}.eyebrow{grid-column:1/-1}.hero{padding:2px 0}.bottom{grid-column:2;grid-row:2}.bottom-copy{display:none}.ring{width:30px;height:30px}.schedule{padding:6px 9px}}
+</style>
+</head>
+<body>
+<div class="card" id="widgetCard">
+ <section class="summary">
+  <div class="eyebrow"><span id="dayLabel">РАСПИСАНИЕ · 9Ж</span><span class="dot"></span></div>
+  <div class="hero">
+   <div class="status" id="status">ЗАГРУЗКА</div>
+   <h1 id="mainTitle">Расписание 9Ж</h1>
+   <div class="subline" id="subline">Уроки на сегодня</div>
+   <div class="time-pill" id="timePill">—</div>
+  </div>
+  <div class="bottom">
+   <div class="ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ring-track" cx="22" cy="22" r="19"/><circle class="ring-value" id="ringValue" cx="22" cy="22" r="19"/></svg><div class="ring-center"><span class="ring-number" id="ringNumber">—</span><span class="ring-unit" id="ringUnit">мин</span></div></div>
+   <div class="bottom-copy"><span id="bottomLabel">СЛЕДУЮЩИЙ УРОК</span><strong id="bottomValue">—</strong></div>
+  </div>
+ </section>
+ <section class="schedule">
+  <div class="schedule-head"><span class="schedule-title" id="listHeading">ПЛАН НА ДЕНЬ</span><span class="count" id="lessonCount">—</span></div>
+  <div class="lesson-list" id="lessonList"></div>
+  <div class="foot" id="footnote">9Ж · Расписание обновляется автоматически</div>
+ </section>
+</div>
+<script>
+"use strict";
+const DAYS=["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
+const SHORT=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
+// Список предметов и кабинетов — строго по присланному расписанию.
+const DATA={
+ 1:{start:"08:40",classHour:true,lessons:[["Биология","105В"],["ОБЗР","306Г"],["Русский язык","304Г"],["Английский язык","207Ж"],["Алгебра","203Г"],["История","306А"]],last:"13:10"},
+ 2:{start:"08:00",lessons:[["Физкультура","с/зал"],["Физкультура","с/зал"],["Физика","204Г"],["Геометрия","203Г"],["История","306А"],["География","201В"],["Литература","304Г"]],last:"13:15"},
+ 3:{start:"08:00",lessons:[["Физика","204Г"],["Алгебра","203Г"],["Английский язык","207Ж","301В"],["Вер и статистика","203Г"],["Химия","106Г"],["Русский язык","304Г"]],last:"12:25"},
+ 4:{start:"08:00",classHour:true,lessons:[["Биология","105В"],["Русский язык","304Г"],["Геометрия","203Г"],["Химия","106Г"],["Английский язык","207Ж","301В"],["Литература","304Г"]],last:"12:25"},
+ 5:{start:"08:00",lessons:[["Физика","204Г"],["Технология","108Г"],["Алгебра","203Г"],["Обществознание","306А"],["Литература","304Г"],["География","201В"],["Информатика","114В"]],last:"13:15"}
+};
+const $=id=>document.getElementById(id),CIRC=2*Math.PI*19;
+const toMin=s=>{const [h,m]=s.split(":").map(Number);return h*60+m};
+const fmt=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+function makeSchedule(d){
+ const lessons=d.classHour?[["Классный час","",true],...d.lessons]:d.lessons;
+ let t=toMin(d.classHour?"08:00":d.start);
+ let subjectIndex=0;
+ return lessons.map((lesson,i)=>{
+  const isClassHour=lesson[2]===true;
+  const start=t,end=start+(isClassHour?30:40);
+  const breakAfter=isClassHour?10:(subjectIndex===0?10:(start>=13*60?10:15));
+  if(!isClassHour)subjectIndex++;
+  t=end+(i<lessons.length-1?breakAfter:0);
+  return {lesson,start,end,index:i};
+ });
+}
+function nextSchoolDay(from){
+ for(let n=1;n<=7;n++){const day=(from+n)%7;if(DATA[day])return {day,data:DATA[day]};}
+ return null;
+}
+function setRing(value,kind=""){
+ const el=$("ringValue");el.style.strokeDashoffset=String(CIRC*(1-Math.max(0,Math.min(1,value))));
+ el.classList.toggle("live",kind==="live");
+}
+function setStatus(kind,text){$("status").className="status"+(kind==="live"?" live":"");$("status").textContent=text}
+function render(){
+ const now=new Date(),day=now.getDay(),minute=now.getHours()*60+now.getMinutes(),today=DATA[day];
+ $("dayLabel").textContent=DAYS[day].toLocaleUpperCase("ru")+" · 9Ж";
+ if(!today){
+  const next=nextSchoolDay(day);
+  setStatus("","ВЫХОДНОЙ");$("mainTitle").textContent="Сегодня уроков нет";
+  $("subline").textContent=next?"Ближайший учебный день":"Расписание не задано";
+  $("timePill").textContent=next?DAYS[next.day]+", с "+next.data.start:"Хорошего отдыха";
+  $("timePill").className="time-pill";
+  $("ringNumber").textContent="✓";$("ringUnit").textContent="";setRing(0);
+  $("bottomLabel").textContent="ДО СЛЕДУЮЩИХ УРОКОВ";
+  $("bottomValue").textContent=next?DAYS[next.day]:"—";
+  $("listHeading").textContent=next?"СЛЕДУЮЩИЙ УЧЕБНЫЙ ДЕНЬ":"РАСПИСАНИЕ";
+  $("lessonCount").textContent=next?next.data.lessons.length+" уроков":"—";
+  $("lessonList").innerHTML=next?renderRows(makeSchedule(next.data),-1,true):'<div class="empty">На эти дни расписание не задано.</div>';
+  $("footnote").textContent="9Ж · Расписание обновляется автоматически";return;
+ }
+ const items=makeSchedule(today);
+ const active=items.findIndex(x=>minute>=x.start&&minute<x.end);
+ const nextIndex=items.findIndex(x=>minute<x.start);
+ const finished=active<0&&nextIndex<0;
+ let display=items,heading="ПЛАН НА ДЕНЬ",count=items.length+" уроков";
+ if(finished){
+  const next=nextSchoolDay(day);
+  setStatus("","УРОКИ ОКОНЧЕНЫ");$("mainTitle").textContent="На сегодня всё";
+  $("subline").textContent=next?"Можно выдохнуть — до следующего учебного дня":"Учебная неделя завершена";
+  $("timePill").textContent=next?DAYS[next.day]+", с "+next.data.start:"Хорошего отдыха";
+  $("timePill").className="time-pill";
+  $("ringNumber").textContent="✓";$("ringUnit").textContent="";setRing(0);
+  $("bottomLabel").textContent="СЛЕДУЮЩИЙ УЧЕБНЫЙ ДЕНЬ";
+  $("bottomValue").textContent=next?DAYS[next.day]:"—";
+  if(next){display=makeSchedule(next.data);heading="СЛЕДУЮЩИЙ УЧЕБНЫЙ ДЕНЬ · "+SHORT[next.day].toUpperCase();count=display.length+" уроков";}
+  else {display=[];heading="ПЛАН НА ДЕНЬ";count="—";}
+ } else if(active>=0){
+  const x=items[active],left=x.end-minute,progress=(minute-x.start)/(x.end-x.start);
+  setStatus("live","ИДЁТ УРОК");$("mainTitle").textContent=x.lesson[0];
+  $("subline").textContent="Урок "+(active+1)+" из "+items.length;
+  $("timePill").textContent=fmt(x.start)+" — "+fmt(x.end);$("timePill").className="time-pill live";
+  $("ringNumber").textContent=Math.ceil(left);$("ringUnit").textContent="мин";setRing(progress,"live");
+  $("bottomLabel").textContent="ДАЛЕЕ";
+  $("bottomValue").textContent=items[active+1]?.lesson[0]||"Конец занятий";
+ } else {
+  const x=items[nextIndex],previous=nextIndex?items[nextIndex-1].end:x.start-60;
+  const gap=Math.max(1,x.start-previous),left=x.start-minute,progress=1-left/gap;
+  setStatus("","ПЕРЕМЕНА");$("mainTitle").textContent=x.lesson[0];
+  $("subline").textContent="Следующий · урок "+(nextIndex+1);
+  $("timePill").textContent="Начало в "+fmt(x.start);$("timePill").className="time-pill";
+  $("ringNumber").textContent=Math.ceil(left);$("ringUnit").textContent="мин";setRing(progress);
+  $("bottomLabel").textContent="ДО НАЧАЛА";
+  $("bottomValue").textContent=fmt(x.start);
+ }
+ if(!finished){
+  const firstRemaining=active>=0?active:Math.max(0,nextIndex);
+  display=items.slice(firstRemaining);
+  heading=active>=0?"СЕЙЧАС И ДАЛЕЕ":"ОСТАЛОСЬ СЕГОДНЯ";
+  count=display.length+" урок.";
+ }
+ $("listHeading").textContent=heading;$("lessonCount").textContent=count;
+ $("lessonList").innerHTML=display.length?renderRows(display,finished?-1:(active>=0?0:-1),false,finished?-1:(active<0?0:-1)):'<div class="empty">На сегодня занятия закончились.</div>';
+ $("footnote").textContent="Время уроков рассчитано по указанным звонкам";
+}
+function renderRows(items,active,showAll,next=-1){
+ return items.map((x,i)=>{
+  const isCurrent=i===active,isNext=!showAll&&i===next,past=!showAll&&active>=0&&i<active;
+  const l=x.lesson;
+  return '<div class="lesson'+(isCurrent?' current':'')+(isNext?' next':'')+(past?' past':'')+'">'+
+   '<span class="lesson-time">'+fmt(x.start)+'<br>'+fmt(x.end)+'</span>'+
+   '<span class="lesson-info"><span class="lesson-name">'+escapeHtml(l[0])+'</span>'+
+   (l[1]?'<span class="lesson-room">'+escapeHtml(l[1])+'</span>':'')+'</span></div>';
+ }).join("");
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+window.applyWidgetSettings=function(raw){
+ try{
+  const c=typeof raw==="string"?JSON.parse(raw):raw||{};
+  if(c.accentColor)document.documentElement.style.setProperty("--accent",c.accentColor);
+  if(Number.isFinite(c.cornerRadiusDp))document.getElementById("widgetCard").style.setProperty("--radius",c.cornerRadiusDp+"px");
+  if(c.transparentBg)document.documentElement.style.setProperty("--bg","rgba(12,18,31,.64)");
+ }catch(e){}
+};
+render();setInterval(render,15000);
+</script>
+</body>
+</html>
