@@ -35,6 +35,9 @@ jobs:
           test -f android-project/app/build.gradle.kts
           test -f android-project/app/src/main/AndroidManifest.xml
 
+      - name: Apply source fixes
+        run: python3 scripts/patch_android_project.py
+
       - name: Diagnose Kotlin source
         run: |
           FILE=android-project/app/src/main/java/com/fosnap/webwidgets/ui/ScheduleEditorActivity.kt
