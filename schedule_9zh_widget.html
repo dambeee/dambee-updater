@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1120">
+<meta name="theme-color" content="#071426">
 <title>Расписание · 9Ж</title>
 <style>
 :root{
- --bg:rgba(8,18,29,.68);--surface:rgba(220,242,255,.07);--line:rgba(178,220,245,.22);
- --accent:#9bdcff;--accent-bg:rgba(104,190,235,.17);--green:#a6e8df;--green-bg:rgba(91,194,179,.16);
- --text:#f2f8ff;--muted:#a9c1d2;--soft:#d1e4ef;--violet:#c7c7f7;--radius:28px;
+ --bg:rgba(3,10,24,.88);--surface:rgba(24,73,125,.30);--line:rgba(66,151,226,.30);
+ --accent:#36b9ff;--accent-bg:rgba(22,139,230,.22);--green:#5ce0bd;--green-bg:rgba(35,180,145,.18);
+ --text:#f4f8ff;--muted:#829bb9;--soft:#b6cce6;--violet:#9fc8ff;--radius:28px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;background:transparent;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 body{padding:0;overflow:hidden}
-.card{width:100%;height:100%;min-height:0;display:grid;grid-template-columns:45% 55%;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:0 16px 42px rgba(0,0,0,.28),inset 0 1px 0 rgba(230,247,255,.10)}
-.summary{min-width:0;padding:clamp(12px,3.2%,22px);display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid rgba(178,220,245,.15);background:linear-gradient(145deg,rgba(137,205,238,.13),rgba(115,127,190,.05) 65%)}
+.card{width:100%;height:100%;min-height:0;display:grid;grid-template-columns:45% 55%;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);box-shadow:0 18px 46px rgba(0,0,0,.48),inset 0 1px 0 rgba(120,190,255,.10)}
+.summary{min-width:0;padding:clamp(12px,3.2%,22px);display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid rgba(70,139,207,.20);background:linear-gradient(145deg,rgba(19,75,139,.25),rgba(7,22,47,.12) 68%)}
 .eyebrow{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:clamp(8px,1.5vw,11px);font-weight:800;letter-spacing:1px;text-transform:uppercase}
 .dot{width:6px;height:6px;flex:none;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
 .hero{padding:clamp(5px,2vh,17px) 0;min-width:0}
@@ -48,15 +48,15 @@ h1{font-size:clamp(16px,3.3vw,24px);line-height:1.08;letter-spacing:-.45px;margi
 .lesson.current{background:rgba(42,180,139,.08);border-radius:8px}
 .lesson.next{background:rgba(39,155,220,.08);border-radius:8px}
 .lesson.past{opacity:.42}
-.lesson-time{color:#8bb5df;font-size:clamp(9px,1.5vw,11px);font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+.lesson-time{color:#83baff;font-size:clamp(9px,1.5vw,11px);font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
 .lesson.current .lesson-time,.lesson.current .lesson-name{color:var(--green)}
 .lesson.next .lesson-time{color:var(--accent)}
 .lesson-info{min-width:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .lesson-name{font-size:clamp(10px,1.7vw,13px);font-weight:720;line-height:1.2;overflow-wrap:anywhere}
-.lesson-room{display:inline-flex;align-items:center;margin:0;padding:3px 8px;border:1px solid rgba(155,220,255,.32);border-radius:999px;background:rgba(110,183,224,.16);color:#a9e0ff;font-size:clamp(8px,1.35vw,10px);font-weight:850;line-height:1.1;white-space:nowrap}
+.lesson-room{display:inline-flex;align-items:center;margin:0;padding:3px 8px;border:1px solid rgba(45,166,255,.42);border-radius:999px;background:rgba(15,107,190,.24);color:#69caff;font-size:clamp(8px,1.35vw,10px);font-weight:850;line-height:1.1;white-space:nowrap}
 .lesson-extra{color:var(--violet)}
 .empty{padding:12px 9px;color:var(--muted);font-size:11px;line-height:1.45}
-.foot{margin-top:5px;padding-top:5px;border-top:1px solid rgba(178,220,245,.15);color:var(--muted);font-size:8px;line-height:1.2}
+.foot{margin-top:5px;padding-top:5px;border-top:1px solid rgba(70,139,207,.20);color:var(--muted);font-size:8px;line-height:1.2}
 @media(max-width:420px){.card{grid-template-columns:44% 56%;border-radius:22px}.summary{padding:10px}.schedule{padding:9px}.lesson{grid-template-columns:36px minmax(0,1fr);gap:5px}.lesson-info{gap:4px}.lesson-room{padding:2px 6px}}
 @media(max-height:230px){.summary{padding:8px 12px}.hero{padding:3px 0}.schedule{padding:7px 12px}.lesson{padding-top:2px;padding-bottom:2px}.schedule-head{margin-bottom:3px}.bottom-copy span{display:none}}
 @media(max-width:260px){.card{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.summary{border-right:0;border-bottom:1px solid var(--line);padding:7px 10px;display:grid;grid-template-columns:1fr auto;gap:3px 8px}.eyebrow{grid-column:1/-1}.hero{padding:2px 0}.bottom{grid-column:2;grid-row:2}.bottom-copy{display:none}.ring{width:30px;height:30px}.schedule{padding:6px 9px}}
