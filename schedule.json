@@ -4,185 +4,63 @@
   "updated_at": null,
   "days": {
     "Понедельник": {
-      "first_lesson": "08:40",
-      "last_lesson": "13:50",
+      "first_lesson": "08:40-09:20",
+      "last_lesson": "13:10-13:50",
       "lessons": [
-        {
-          "number": 1,
-          "room": "105В",
-          "subject": "Биология"
-        },
-        {
-          "number": 2,
-          "room": "306Г",
-          "subject": "ОБЗР"
-        },
-        {
-          "number": 3,
-          "room": "304Г",
-          "subject": "Русский язык"
-        },
-        {
-          "number": 4,
-          "room": "207Ж",
-          "subject": "Английский язык"
-        },
-        {
-          "number": 5,
-          "room": "203Г",
-          "subject": "Алгебра"
-        },
-        {
-          "number": 6,
-          "room": "306А",
-          "subject": "История"
-        }
+        {"number": 1, "room": "105В", "subject": "Биология"},
+        {"number": 2, "room": "306Г", "subject": "ОБЗР"},
+        {"number": 3, "room": "304Г", "subject": "Русский язык"},
+        {"number": 4, "room": "207Ж", "subject": "Английский язык"},
+        {"number": 5, "room": "203Г", "subject": "Алгебра"},
+        {"number": 6, "room": "306А", "subject": "История"}
       ]
     },
     "Вторник": {
       "lessons": [
-        {
-          "number": 1,
-          "room": "Спортзал",
-          "subject": "Физкультура"
-        },
-        {
-          "number": 2,
-          "room": "Спортзал",
-          "subject": "Физкультура"
-        },
-        {
-          "number": 3,
-          "room": "204Г",
-          "subject": "Физика"
-        },
-        {
-          "number": 4,
-          "room": "203Г",
-          "subject": "Геометрия"
-        },
-        {
-          "number": 5,
-          "room": "306А",
-          "subject": "История"
-        },
-        {
-          "number": 6,
-          "room": "201В",
-          "subject": "География"
-        },
-        {
-          "number": 7,
-          "room": "304Г",
-          "subject": "Литература"
-        }
+        {"number": 1, "room": "с/зал", "subject": "Физкультура"},
+        {"number": 2, "room": "с/зал", "subject": "Физкультура"},
+        {"number": 3, "room": "204Г", "subject": "Физика"},
+        {"number": 4, "room": "203Г", "subject": "Геометрия"},
+        {"number": 5, "room": "306А", "subject": "История"},
+        {"number": 6, "room": "201В", "subject": "География"},
+        {"number": 7, "room": "304Г", "subject": "Литература"}
       ]
     },
     "Среда": {
+      "first_lesson": "08:00-08:40",
+      "last_lesson": "12:25-13:05",
       "lessons": [
-        {
-          "number": 1,
-          "room": "204Г",
-          "subject": "Физика"
-        },
-        {
-          "number": 2,
-          "room": "203Г",
-          "subject": "Алгебра"
-        },
-        {
-          "number": 3,
-          "room": "207Ж",
-          "subject": "Английский язык"
-        },
-        {
-          "number": 4,
-          "room": "203Г",
-          "subject": "Вер и статистика"
-        },
-        {
-          "number": 5,
-          "room": "106Г",
-          "subject": "Химия"
-        },
-        {
-          "number": 6,
-          "room": "304Г",
-          "subject": "Русский язык"
-        }
+        {"number": 1, "room": "204Г", "subject": "Физика"},
+        {"number": 2, "room": "203Г", "subject": "Алгебра"},
+        {"number": 3, "room": "207Ж", "subject": "Английский язык"},
+        {"number": 4, "room": "203Г", "subject": "Вер и статистика"},
+        {"number": 5, "room": "106Г", "subject": "Химия"},
+        {"number": 6, "room": "304Г", "subject": "Русский язык"}
       ]
     },
     "Четверг": {
+      "first_lesson": "08:00-08:40",
+      "last_lesson": "12:25-13:05",
       "lessons": [
-        {
-          "number": 1,
-          "room": "105В",
-          "subject": "Биология"
-        },
-        {
-          "number": 2,
-          "room": "304Г",
-          "subject": "Русский язык"
-        },
-        {
-          "number": 3,
-          "room": "203Г",
-          "subject": "Геометрия"
-        },
-        {
-          "number": 4,
-          "room": "106Г",
-          "subject": "Химия"
-        },
-        {
-          "number": 5,
-          "room": "207Ж",
-          "subject": "Английский язык"
-        },
-        {
-          "number": 6,
-          "room": "304Г",
-          "subject": "Литература"
-        }
+        {"number": 1, "room": "105В", "subject": "Биология"},
+        {"number": 2, "room": "304Г", "subject": "Русский язык"},
+        {"number": 3, "room": "203Г", "subject": "Геометрия"},
+        {"number": 4, "room": "106Г", "subject": "Химия"},
+        {"number": 5, "room": "207Ж", "subject": "Английский язык"},
+        {"number": 6, "room": "304Г", "subject": "Литература"}
       ]
     },
     "Пятница": {
+      "first_lesson": "08:00-08:40",
+      "last_lesson": "13:15-13:55",
       "lessons": [
-        {
-          "number": 1,
-          "room": "204Г",
-          "subject": "Физика"
-        },
-        {
-          "number": 2,
-          "room": "108Г",
-          "subject": "Технология"
-        },
-        {
-          "number": 3,
-          "room": "203Г",
-          "subject": "Алгебра"
-        },
-        {
-          "number": 4,
-          "room": "306А",
-          "subject": "Обществознание"
-        },
-        {
-          "number": 5,
-          "room": "304Г",
-          "subject": "Литература"
-        },
-        {
-          "number": 6,
-          "room": "201В",
-          "subject": "География"
-        },
-        {
-          "number": 7,
-          "room": "114В",
-          "subject": "Информатика"
-        }
+        {"number": 1, "room": "204Г", "subject": "Физика"},
+        {"number": 2, "room": "108Г", "subject": "Технология"},
+        {"number": 3, "room": "203Г", "subject": "Алгебра"},
+        {"number": 4, "room": "306А", "subject": "Обществознание"},
+        {"number": 5, "room": "304Г", "subject": "Литература"},
+        {"number": 6, "room": "201В", "subject": "География"},
+        {"number": 7, "room": "314В", "subject": "Информатика"}
       ]
     }
   }
