@@ -1,0 +1,1 @@
+The Android build workflow applies scripts/patch_android_project.py after extracting the archived Android Studio project. This repairs the malformed Kotlin newline literal before compilation.
