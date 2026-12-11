@@ -24,14 +24,22 @@ DATA_PATH = "schedule.json"
 DAYS = ("Понедельник", "Вторник", "Среда", "Четверг", "Пятница")
 
 
-def parse_reply(day: str, raw: str) -> dict:
-    """Extract numbered lesson rows. Unnumbered room-only rows are ignored."""
-    first_match = re.search(r"Первый урок\s*[―—-]+\s*(\d{1,2}:\d{2})", raw, re.I)
-    last_match = re.search(r"Последний урок\s*[―—-]+\s*(\d{1,2}:\d{2})", raw, re.I)
+def extract_time_interval(raw: str, label: str) -> str | None:
+    """Return the full HH:MM-HH:MM interval, or a single HH:MM if that's all present."""
+    match = re.search(
+        rf"{label}\s*[―—-]+\s*(\d{{1,2}}:\d{{2}}(?:\s*[-–—]\s*\d{{1,2}}:\d{{2}})?)",
+        raw,
+        re.I,
+    )
+    if not match:
+        return None
+    return re.sub(r"\s*", "", match.group(1)).replace("–", "-").replace("—", "-")
 
+
+def parse_reply(day: str, raw: str) -> dict:
+    """Extract numbered lesson rows and preserve full first/last lesson intervals."""
     lessons = []
     for line in raw.splitlines():
-        # Expected examples: '1. 105В | Биология' or '1. Спортзал | Физкультура'
         match = re.match(r"^\s*(\d{1,2})\s*[.)]\s*(.*?)\s*\|\s*(.*?)\s*$", line)
         if not match:
             continue
@@ -49,24 +57,25 @@ def parse_reply(day: str, raw: str) -> dict:
             "Проверь исходный текст; расписание не будет перезаписано."
         )
 
-    # Do not silently accept duplicate lesson numbers.
     numbers = [item["number"] for item in lessons]
     if len(numbers) != len(set(numbers)):
         raise ValueError("В ответе повторяются номера уроков; обновление отменено.")
 
     result = {"lessons": sorted(lessons, key=lambda x: x["number"])}
-    if first_match:
-        result["first_lesson"] = first_match.group(1)
-    if last_match:
-        result["last_lesson"] = last_match.group(1)
+    first_lesson = extract_time_interval(raw, "Первый урок")
+    last_lesson = extract_time_interval(raw, "Последний урок")
+    if first_lesson:
+        result["first_lesson"] = first_lesson
+    if last_lesson:
+        result["last_lesson"] = last_lesson
     return result
 
 
 def github_get_file(token: str) -> tuple[dict, str]:
     url = f"https://api.github.com/repos/{REPO}/contents/{DATA_PATH}"
     response = requests.get(
-        url, headers={"Authorization": f"Bearer {token}",
-                      "Accept": "application/vnd.github+json"},
+        url,
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
         timeout=30,
     )
     response.raise_for_status()
@@ -85,9 +94,10 @@ def github_put_file(token: str, data: dict, sha: str, day: str) -> None:
         "sha": sha,
     }
     response = requests.put(
-        url, headers={"Authorization": f"Bearer {token}",
-                      "Accept": "application/vnd.github+json"},
-        json=payload, timeout=30,
+        url,
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+        json=payload,
+        timeout=30,
     )
     response.raise_for_status()
 
