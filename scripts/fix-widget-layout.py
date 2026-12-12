@@ -108,8 +108,7 @@ replace_once(
                 android:minWidth="0dp"
                 android:text="Будильники"
                 android:textColor="@color/text_primary"
-                android:textSize="10sp"
-                app:insetRight="2dp" """
+                android:textSize="10sp" """
 )
 
 replace_once(
@@ -142,6 +141,5 @@ replace_once(
             android:minWidth="0dp"
             android:text="Просмотр"
             android:textColor="@color/text_primary"
-            android:textSize="10sp"
-            app:insetRight="2dp" """
+            android:textSize="10sp" """
 )
