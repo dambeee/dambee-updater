@@ -63,6 +63,42 @@ new_css = """/* Compact landscape widgets (including 4x2): full-width lesson lis
 replace_once("app/src/main/assets/presets/schedule_9zh.html", old_css, new_css)
 
 replace_once(
+    "app/src/main/java/com/fosnap/webwidgets/engine/HtmlWidgetRenderer.kt",
+    """                useWideViewPort = true
+                loadWithOverviewMode = true
+""",
+    """                // Respect the HTML viewport meta tag. Overview mode creates a
+                // virtual 980px viewport and breaks the widget's responsive breakpoints.
+                useWideViewPort = false
+                loadWithOverviewMode = false
+"""
+)
+
+replace_once(
+    "app/src/main/assets/presets/schedule_9zh.html",
+    """ .hero{grid-column:1;grid-row:2;display:flex;flex-direction:row;align-items:center;gap:5px;padding:0;min-width:0}
+ .status{font-size:7px;letter-spacing:.3px;white-space:nowrap}
+ h1{font-size:10px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+ .subline{display:none}
+ .time-pill{margin:0;padding:2px 5px;font-size:7px;white-space:nowrap}
+""",
+    """ .hero{grid-column:1;grid-row:2;display:flex;flex-direction:row;align-items:center;gap:5px;padding:0;min-width:0}
+ .hero>*{min-width:0}
+ .status{font-size:7px;letter-spacing:.3px;white-space:nowrap;flex:none}
+ h1{font-size:10px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;min-width:0;flex:1 1 auto}
+ .subline{display:none}
+ .time-pill{margin:0;padding:2px 5px;font-size:7px;white-space:nowrap;flex:none}
+"""
+)
+replace_once(
+    "app/src/main/assets/presets/schedule_9zh.html",
+    """ .lesson-name{font-size:8px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+""",
+    """ .lesson-name{font-size:8px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+"""
+)
+
+replace_once(
     "app/src/main/res/layout/activity_main.xml",
     """                android:layout_width="0dp"
                 android:layout_height="wrap_content"
