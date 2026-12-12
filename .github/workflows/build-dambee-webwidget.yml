@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'WebWidgetStudio_Android_v3_1.zip'
+      - 'scripts/fix-kotlin-build.py'
       - '.github/workflows/build-dambee-webwidget.yml'
 
 permissions:
@@ -36,6 +37,9 @@ jobs:
           test -f android-source/settings.gradle.kts
           test -f android-source/app/build.gradle.kts
 
+      - name: Apply Kotlin compile fix
+        run: python3 scripts/fix-kotlin-build.py
+
       - name: Build debug APK
         run: gradle -p android-source assembleDebug --stacktrace
 
@@ -46,5 +50,3 @@ jobs:
           path: android-source/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
-
-# Trigger build workflow on workflow-file updates.
