@@ -77,7 +77,6 @@ replace_once(
                 android:minWidth="0dp"
                 android:text="+ Виджет"
                 android:textSize="10sp"
-                app:insetLeft="2dp"
                 app:insetRight="2dp" />"""
 )
 replace_once(
@@ -96,7 +95,6 @@ replace_once(
                 android:text="Батарея"
                 android:textColor="@color/accent_ice"
                 android:textSize="10sp"
-                app:insetLeft="2dp"
                 app:insetRight="2dp" """
 )
 replace_once(
@@ -113,7 +111,6 @@ replace_once(
                 android:text="Будильники"
                 android:textColor="@color/text_primary"
                 android:textSize="10sp"
-                app:insetLeft="2dp"
                 app:insetRight="2dp" """
 )
 
@@ -133,7 +130,6 @@ replace_once(
             android:text="Обновить"
             android:textColor="@color/accent_ice"
             android:textSize="10sp"
-            app:insetLeft="2dp"
             app:insetRight="2dp" """
 )
 replace_once(
@@ -150,6 +146,5 @@ replace_once(
             android:text="Просмотр"
             android:textColor="@color/text_primary"
             android:textSize="10sp"
-            app:insetLeft="2dp"
             app:insetRight="2dp" """
 )
