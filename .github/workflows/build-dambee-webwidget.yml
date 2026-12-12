@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'WebWidgetStudio_Android_v3_1.zip'
+      - 'DambeeWebWidget.zip'
       - 'scripts/fix-kotlin-build.py'
       - '.github/workflows/build-dambee-webwidget.yml'
 
@@ -31,9 +31,9 @@ jobs:
 
       - name: Extract Android source
         run: |
-          test -f WebWidgetStudio_Android_v3_1.zip
+          test -f DambeeWebWidget.zip
           mkdir -p android-source
-          unzip -q WebWidgetStudio_Android_v3_1.zip -d android-source
+          unzip -q DambeeWebWidget.zip -d android-source
           test -f android-source/settings.gradle.kts
           test -f android-source/app/build.gradle.kts
 
