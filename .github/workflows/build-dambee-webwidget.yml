@@ -6,6 +6,7 @@ on:
     paths:
       - 'DambeeWebWidget_fixed.zip'
       - 'scripts/fix-kotlin-build.py'
+      - 'scripts/fix-widget-layout.py'
       - '.github/workflows/build-dambee-webwidget.yml'
 
 permissions:
@@ -40,8 +41,22 @@ jobs:
       - name: Apply Kotlin compile fix
         run: python3 scripts/fix-kotlin-build.py
 
+      - name: Fix responsive widget and app layouts
+        run: python3 scripts/fix-widget-layout.py
+
       - name: Build debug APK
         run: gradle -p android-source assembleDebug --stacktrace
+
+      - name: Package fixed Android source
+        run: cd android-source && zip -qr ../DambeeWebWidget-source-fixed.zip .
+
+      - name: Upload fixed source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: DambeeWebWidget-source-fixed
+          path: DambeeWebWidget-source-fixed.zip
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
