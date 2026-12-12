@@ -76,8 +76,7 @@ replace_once(
                 android:layout_weight="1"
                 android:minWidth="0dp"
                 android:text="+ Виджет"
-                android:textSize="10sp"
-                app:insetRight="2dp" />"""
+                android:textSize="10sp" />"""
 )
 replace_once(
     "app/src/main/res/layout/activity_main.xml",
@@ -94,8 +93,7 @@ replace_once(
                 android:minWidth="0dp"
                 android:text="Батарея"
                 android:textColor="@color/accent_ice"
-                android:textSize="10sp"
-                app:insetRight="2dp" """
+                android:textSize="10sp" """
 )
 replace_once(
     "app/src/main/res/layout/activity_main.xml",
@@ -129,8 +127,7 @@ replace_once(
             android:minWidth="0dp"
             android:text="Обновить"
             android:textColor="@color/accent_ice"
-            android:textSize="10sp"
-            app:insetRight="2dp" """
+            android:textSize="10sp" """
 )
 replace_once(
     "app/src/main/res/layout/item_widget_card.xml",
